@@ -1,0 +1,7 @@
+{
+  "name": "ai-company",
+  "owner": { "name": "serdarabdyyevwork-hue" },
+  "plugins": [
+    { "name": "ai-company", "source": "./", "description": "CEO + department agents with an approval gate and kaizen cycle." }
+  ]
+}

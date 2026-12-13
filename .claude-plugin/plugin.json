@@ -1,0 +1,9 @@
+{
+  "name": "ai-company",
+  "version": "0.1.0",
+  "description": "Run a business with a CEO agent and department agents (engineering, data, marketing, content, trends, security, support, sales, finance, ops). Every outward action waits for owner approval; a weekly kaizen cycle improves the team.",
+  "author": { "name": "serdarabdyyevwork-hue" },
+  "repository": "https://github.com/serdarabdyyevwork-hue/ai-company",
+  "license": "MIT",
+  "keywords": ["agents", "business", "automation", "kaizen", "approval"]
+}
