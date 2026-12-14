@@ -12,7 +12,8 @@ export function isApprovedPending(dir) {
   if (!existsSync(dir)) return false;
   return readdirSync(dir).filter(f => f.endsWith('.md') && !f.startsWith('_')).some(f => {
     const t = readFileSync(join(dir, f), 'utf8');
-    return /^status:\s*approved\s*$/m.test(t) && /^executed:\s*false\s*$/m.test(t);
+    // A trailing "# ..." comment is allowed: the approval template keeps one on the status line.
+    return /^status:\s*approved\s*(#.*)?$/m.test(t) && /^executed:\s*false\s*(#.*)?$/m.test(t);
   });
 }
 

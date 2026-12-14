@@ -1,6 +1,6 @@
 // Run: node hooks/gate.test.mjs
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { decide } from './gate.mjs';
@@ -25,6 +25,14 @@ assert.equal(mcp(hq, 'mcp__gmail__search_threads').allow, true);
 
 writeFileSync(join(hq, 'company', 'approvals', 'a.md'), '---\nstatus: approved\nexecuted: false\n---\n');
 assert.equal(mcp(hq, 'mcp__gmail__send_message').allow, true, 'approved pending unlocks');
+// The real template, filled in the way the approve skill does it, must unlock too (its status line keeps a comment).
+const tpl = readFileSync(new URL('../skills/run/templates/_TEMPLATE.md', import.meta.url), 'utf8');
+const approvedTpl = tpl.replace(/^status:\s*pending/m, 'status: approved');
+assert.notEqual(approvedTpl, tpl, 'template has a status line');
+writeFileSync(join(hq, 'company', 'approvals', 'a.md'), approvedTpl);
+assert.equal(bash(hq, 'vercel deploy --prod').allow, true, 'approved template (comment kept) unlocks');
+writeFileSync(join(hq, 'company', 'approvals', 'a.md'), tpl);
+assert.equal(bash(hq, 'vercel deploy --prod').allow, false, 'pending template does not unlock');
 writeFileSync(join(hq, 'company', 'approvals', 'a.md'), '---\nstatus: done\nexecuted: true\n---\n');
 assert.equal(bash(hq, 'vercel deploy --prod').allow, false, 'executed approval no longer unlocks');
 console.log('gate: all tests passed');
