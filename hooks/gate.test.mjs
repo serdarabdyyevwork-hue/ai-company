@@ -17,7 +17,7 @@ assert.equal(bash(hq, 'git status').allow, true);
 assert.equal(bash(hq, 'git push').allow, true, 'HQ state sync');
 assert.equal(bash(hq, 'git push origin main').allow, true);
 assert.equal(bash(hq, 'git push --force').allow, false);
-assert.equal(bash(hq, 'git -C ../istanbul-rota push').allow, false);
+assert.equal(bash(hq, 'git -C ../aigato push').allow, false);
 assert.equal(bash(hq, 'vercel deploy --prod').allow, false);
 assert.equal(mcp(hq, 'mcp__gmail__send_message').allow, false);
 assert.equal(mcp(hq, 'mcp__gmail__create_draft').allow, true, 'drafts are fine');
