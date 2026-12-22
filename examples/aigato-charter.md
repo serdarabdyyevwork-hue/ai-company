@@ -3,7 +3,7 @@
 ## Business
 - Name: Aigato
 - Product (one sentence): Installable web app (PWA) for Istanbul with ready routes, an offline map, in-app directions, taxi fare calculator, district markets, phrasebook and a guide-cat assistant.
-- Product repo: https://github.com/serdarabdyyevwork-hue/istanbul-rota
+- Product repo: https://github.com/serdarabdyyevwork-hue/aigato
 - Users: tourists and newcomers in Istanbul; locals looking for markets and weekend routes
 - Languages: Turkish, English, Russian, German, Arabic (RTL), French, Spanish
 - Business model (how it earns, or "not yet"): not yet; app is free, no app-store commission
